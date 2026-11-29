@@ -1,33 +1,33 @@
 import React from 'react';
-import { View, Text, Pressable, StyleSheet, ScrollView } from 'react-native';
-import { router, type Href } from 'expo-router';
-import { SymbolView, type SymbolViewProps } from 'expo-symbols';
+import { View, Text, StyleSheet, ScrollView } from 'react-native';
+import Card from '../../ui/components/Card';
 
-const menuItems: {
-  title: string;
-  description: string;
-  icon: SymbolViewProps['name'];
-  route: Href;
-}[] = [
-    {
-      title: 'Todo List',
-      description: 'Manage your daily tasks',
-      icon: { ios: 'checkmark.circle.fill', android: 'check_circle', web: 'check_circle' },
-      route: '/List',
-    },
-    {
-      title: 'Details',
-      description: 'View application details',
-      icon: { ios: 'doc.text.fill', android: 'description', web: 'description' },
-      route: '/Details',
-    },
-    {
-      title: 'Profile',
-      description: 'Manage your profile',
-      icon: { ios: 'person.fill', android: 'person', web: 'person' },
-      route: '/Profile',
-    },
-  ];
+const menuItems: any[] = [
+  {
+    title: 'Todo List',
+    description: 'Manage your daily tasks',
+    icon: { ios: 'checkmark.circle.fill', android: 'check_circle', web: 'check_circle' },
+    route: '/List',
+  },
+  {
+    title: 'Details',
+    description: 'View application details',
+    icon: { ios: 'doc.text.fill', android: 'description', web: 'description' },
+    route: '/Details',
+  },
+  {
+    title: 'Profile',
+    description: 'Manage your profile',
+    icon: { ios: 'person.fill', android: 'person', web: 'person' },
+    route: '/Profile',
+  },
+  {
+    title: 'Simple List',
+    description: 'Manage your daily tasks',
+    icon: { ios: 'checkmark.circle.fill', android: 'check_circle', web: 'check_circle' },
+    route: '/SimpleList',
+  },
+];
 
 export default function Home() {
   return (
@@ -36,25 +36,14 @@ export default function Home() {
       <Text style={styles.subtitle}>What would you like to do today?</Text>
 
       <View style={styles.menuContainer}>
-        {menuItems.map((item, index) => (
-          <Pressable
-            key={index}
-            style={styles.card}
-            onPress={() => router.push(item.route)}
-          >
-            <SymbolView
-              name={item.icon}
-              tintColor="#2563EB"
-              size={30}
-              style={styles.icon}
-            />
-
-            <Text style={styles.cardTitle}>{item.title}</Text>
-
-            <Text style={styles.cardDescription}>
-              {item.description}
-            </Text>
-          </Pressable>
+        {menuItems.map((item) => (
+          <Card
+            key={item.route}
+            title={item.title}
+            description={item.description}
+            icon={item.icon}
+            route={item.route}
+          />
         ))}
       </View>
     </ScrollView>
@@ -82,26 +71,7 @@ const styles = StyleSheet.create({
   menuContainer: {
     gap: 15,
   },
-  card: {
-    backgroundColor: '#FFFFFF',
-    padding: 22,
-    borderRadius: 12,
-    elevation: 3,
-    borderWidth: 1,
-    borderColor: '#E5E7EB',
-  },
-  icon: {
-    fontSize: 30,
-    marginBottom: 12,
-  },
-  cardTitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#1F2937',
-  },
-  cardDescription: {
-    fontSize: 14,
-    color: '#6B7280',
-    marginTop: 5,
-  },
+
+
+
 });

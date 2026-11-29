@@ -33,6 +33,12 @@ export default function MainLayout() {
         name="Profile"
         options={{ title: 'Profile' }}
       />
+
+      <Stack.Screen
+        name="SimpleList"
+        options={{ title: 'Simple List' }}
+      />
+
     </Stack>
   );
 }

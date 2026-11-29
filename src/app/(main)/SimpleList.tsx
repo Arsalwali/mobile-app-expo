@@ -11,12 +11,12 @@ import {
 export default function TodoList() {
 
   const [todo, setTodo] = useState('');
-  const [todos, setTodos] = useState([]);
+  const [todos, setTodos] = useState([{ id: 1, name: 'Milk' }, { id: 2, name: 'Bread' },]);
 
   const addTodo = () => {
     if (todo.trim() === '') return;
 
-    setTodos([...todos, todo]);
+    setTodos([...todos, { id: todos.length + 1, name: todo }]);
 
     setTodo('');
   };
@@ -46,7 +46,7 @@ export default function TodoList() {
       <FlatList
         data={todos}
         renderItem={(x) => (
-          <Text style={styles.todoItem}>{x.item}</Text>
+          <Text style={styles.todoItem}>{x.item.name}</Text>
         )}
       />
 
