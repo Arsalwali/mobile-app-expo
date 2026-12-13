@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 import {
   View,
@@ -15,6 +15,10 @@ export default function Products() {
 
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    getProducts();
+  }, [])
 
   // Fetch products from API
   const getProducts = async () => {
