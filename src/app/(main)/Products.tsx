@@ -10,7 +10,6 @@ import {
   ActivityIndicator,
   RefreshControl,
 } from 'react-native';
-import Button from '../../ui/components/Button';
 
 export default function Products() {
 
@@ -75,7 +74,6 @@ export default function Products() {
   return (
     <View style={styles.container}>
       <Text style={styles.heading}>Products</Text>
-      <Button title={'Load Data'} onPress={getProducts} />
 
       <FlatList
         data={products}
