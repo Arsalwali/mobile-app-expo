@@ -1,5 +1,10 @@
 
 import React, { useEffect, useState } from 'react';
+import { useSelector, useDispatch } from 'react-redux';
+import {
+  setProducts,
+  setLoading,
+} from '../../core/slices/productSlice';
 
 import {
   View,
@@ -12,19 +17,22 @@ import {
 } from 'react-native';
 
 export default function Products() {
-
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
 
+  const { products, loading } = useSelector((state: any) => state.product);
+
+  const dispatch = useDispatch();
+
   useEffect(() => {
-    getProducts();
+    if (products.length === 0) {
+      getProducts();
+    }
   }, [])
 
   // Fetch products from API
   const getProducts = async () => {
     try {
-      setLoading(true);
+      dispatch(setLoading(true));
       const response = await fetch('https://dummyjson.com/products/category/groceries');
 
       const data = await response.json();
@@ -33,12 +41,12 @@ export default function Products() {
         throw new Error('Failed to fetch products');
       }
 
-      setProducts(data.products);
+      dispatch(setProducts(data.products));
 
     } catch (error) {
       console.log(error);
     } finally {
-      setLoading(false);
+      dispatch(setLoading(false));
       setRefreshing(false);
     }
   };
