@@ -25,8 +25,8 @@ export default function MainLayout() {
       />
 
       <Stack.Screen
-        name="Details"
-        options={{ title: 'Details' }}
+        name="Products"
+        options={{ title: 'Products' }}
       />
 
       <Stack.Screen

@@ -11,10 +11,10 @@ const menuItems: any[] = [
     route: '/List',
   },
   {
-    title: 'Details',
-    description: 'View application details',
+    title: 'Products',
+    description: 'View Products',
     icon: { ios: 'doc.text.fill', android: 'description', web: 'description' },
-    route: '/Details',
+    route: '/Products',
   },
   {
     title: 'Profile',
