@@ -1,9 +1,13 @@
 
 import React, { useState } from 'react';
 import { View, Text, Button, StyleSheet } from 'react-native';
+import { useSelector, useDispatch } from 'react-redux';
+import { decrement, increment } from '../../core/slices/counterSlice';
 
 export default function Counter() {
-  const [counter, setCounter] = useState(0);
+  const counter = useSelector((state: any) => state.counter.count);
+
+  const dispatch = useDispatch();
 
   return (
     <View style={styles.container}>
@@ -12,11 +16,11 @@ export default function Counter() {
       <View style={styles.buttons}>
         <Button
           title="Increment +"
-          onPress={() => setCounter(counter + 1)}
+          onPress={() => dispatch(increment())}
         />
         <Button
           title="Decrement -"
-          onPress={() => setCounter(counter - 1)}
+          onPress={() => dispatch(decrement())}
         />
       </View>
 
