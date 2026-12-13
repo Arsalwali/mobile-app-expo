@@ -34,8 +34,13 @@ export default function App() {
       }
 
       // Login successful
-      Alert.alert('Hello ', data.firstName);
-      router.replace('/Home');
+      // Alert.alert('Hello ', data.firstName);
+      router.replace({
+        pathname: '/Home',
+        params: {
+          firstName: data.firstName,
+        },
+      });
 
     } catch (error) {
       console.log(error);

@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
+import { useLocalSearchParams } from 'expo-router';
 import Card from '../../ui/components/Card';
 
 const menuItems: any[] = [
@@ -30,9 +31,10 @@ const menuItems: any[] = [
 ];
 
 export default function Home() {
+  const { firstName } = useLocalSearchParams();
   return (
     <ScrollView style={styles.container}>
-      <Text style={styles.heading}>Welcome Back!</Text>
+      <Text style={styles.heading}>Welcome Back! {firstName}</Text>
       <Text style={styles.subtitle}>What would you like to do today?</Text>
 
       <View style={styles.menuContainer}>
