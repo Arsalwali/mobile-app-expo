@@ -8,6 +8,7 @@ import {
   Image,
   StyleSheet,
   ActivityIndicator,
+  RefreshControl,
 } from 'react-native';
 import Button from '../../ui/components/Button';
 
@@ -15,6 +16,7 @@ export default function Products() {
 
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => {
     getProducts();
@@ -38,8 +40,15 @@ export default function Products() {
       console.log(error);
     } finally {
       setLoading(false);
+      setRefreshing(false);
     }
   };
+
+  const refreshControl = () => {
+    return (
+      <RefreshControl refreshing={refreshing} onRefresh={getProducts} />
+    )
+  }
 
   // Show each product
   const renderProduct = ({ item }) => {
@@ -76,6 +85,7 @@ export default function Products() {
         ListEmptyComponent={
           <Text>No products found.</Text>
         }
+        refreshControl={refreshControl()}
       />
     </View>
   );

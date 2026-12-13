@@ -5,8 +5,8 @@ import TextInput from '../ui/components/TextInput';
 import Button from '../ui/components/Button';
 
 export default function App() {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState('michaelw');
+  const [password, setPassword] = useState('michaelwpass');
   const [loading, setLoading] = useState(false);
 
   const router = useRouter();
