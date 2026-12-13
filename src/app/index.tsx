@@ -7,7 +7,43 @@ import Button from '../ui/components/Button';
 export default function App() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [loading, setLoading] = useState(false);
+
   const router = useRouter();
+
+  const handleLogin = async () => {
+    try {
+      setLoading(true);
+
+      const response = await fetch('https://dummyjson.com/auth/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          username: email,
+          password: password,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        Alert.alert('Login Failed', data.message || 'Invalid credentials');
+        return;
+      }
+
+      // Login successful
+      Alert.alert('Hello ', data.firstName);
+      router.replace('/Home');
+
+    } catch (error) {
+      console.log(error);
+      Alert.alert('Error', 'Something went wrong. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <View style={styles.container}>
@@ -15,9 +51,9 @@ export default function App() {
         <Text style={styles.logoText}>My App</Text>
       </View>
       <View style={styles.content}>
-        <TextInput placeholder={'Email'} value={email} onChangeText={setEmail} />
+        <TextInput placeholder={'Username'} value={email} onChangeText={setEmail} />
         <TextInput placeholder={'Password'} value={password} onChangeText={setPassword} />
-        <Button title='Login' onPress={() => router.replace('/Home')} />
+        <Button title={loading ? 'Please wait...' : 'Login'} onPress={handleLogin} disabled={loading} />
       </View>
       <View style={styles.footer}>
         <Text style={styles.footerText}>Privacy Policy</Text>
