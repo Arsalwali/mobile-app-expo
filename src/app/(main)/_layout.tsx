@@ -30,8 +30,8 @@ export default function MainLayout() {
       />
 
       <Stack.Screen
-        name="Profile"
-        options={{ title: 'Profile' }}
+        name="Counter"
+        options={{ title: 'Counter' }}
       />
 
       <Stack.Screen

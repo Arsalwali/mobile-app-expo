@@ -17,10 +17,10 @@ const menuItems: any[] = [
     route: '/Products',
   },
   {
-    title: 'Profile',
-    description: 'Manage your profile',
+    title: 'Counter',
+    description: 'Manage your counter',
     icon: { ios: 'person.fill', android: 'person', web: 'person' },
-    route: '/Profile',
+    route: '/Counter',
   },
   {
     title: 'Simple List',
