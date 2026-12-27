@@ -14,10 +14,14 @@ import {
   StyleSheet,
   ActivityIndicator,
   RefreshControl,
+  TouchableOpacity,
+  TextInput,
 } from 'react-native';
 
 export default function Products() {
   const [refreshing, setRefreshing] = useState(false);
+  const [searchText, setSearchText] = useState('');
+  const [filteredProducts, setFilteredProducts] = useState([]);
 
   const { products, loading } = useSelector((state: any) => state.product);
 
@@ -49,6 +53,26 @@ export default function Products() {
       dispatch(setLoading(false));
       setRefreshing(false);
     }
+  };
+
+  const handleSearch = () => {
+    const search = searchText.trim().toLowerCase();
+
+    if (search === '') {
+      setFilteredProducts([]);
+      return;
+    }
+
+    const filtered = products.filter((item: any) =>
+      item.title.toLowerCase().includes(search)
+    );
+
+    setFilteredProducts(filtered);
+  };
+
+  const clearSearch = () => {
+    setSearchText('');
+    setFilteredProducts([]);
   };
 
   const refreshControl = () => {
@@ -83,8 +107,33 @@ export default function Products() {
     <View style={styles.container}>
       <Text style={styles.heading}>Products</Text>
 
+      <View style={styles.searchContainer}>
+        <TextInput
+          style={styles.searchInput}
+          placeholder="Search products..."
+          value={searchText}
+          onChangeText={setSearchText}
+          onSubmitEditing={handleSearch}
+          returnKeyType="search"
+        />
+
+        {searchText.length > 0 && (
+          <TouchableOpacity onPress={clearSearch}>
+            <Text style={styles.clearButton}>✕</Text>
+          </TouchableOpacity>
+        )}
+
+        <TouchableOpacity
+          style={styles.searchButton}
+          onPress={handleSearch}
+        >
+          <Text style={styles.searchButtonText}>Search</Text>
+        </TouchableOpacity>
+
+      </View>
+
       <FlatList
-        data={products}
+        data={searchText.trim() ? filteredProducts : products}
         renderItem={renderProduct}
         keyExtractor={(item) => item.id.toString()}
         numColumns={2}
@@ -146,6 +195,49 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
+  },
+
+  searchContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'white',
+    borderRadius: 10,
+    paddingHorizontal: 10,
+    marginBottom: 15,
+    height: 50,
+    borderWidth: 1,
+    borderColor: '#ddd',
+  },
+
+  searchInput: {
+    flex: 1,
+    fontSize: 15,
+    color: '#333',
+  },
+
+  searchButton: {
+    backgroundColor: '#2563eb',
+    paddingVertical: 10,
+    paddingHorizontal: 15,
+    borderRadius: 8,
+  },
+
+  searchButtonText: {
+    color: 'white',
+    fontWeight: 'bold',
+  },
+
+  clearButton: {
+    fontSize: 18,
+    color: '#888',
+    paddingHorizontal: 10,
+  },
+
+  emptyText: {
+    textAlign: 'center',
+    marginTop: 30,
+    fontSize: 16,
+    color: '#777',
   },
 
 });
